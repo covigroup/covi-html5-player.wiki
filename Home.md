@@ -78,7 +78,6 @@ http://covi-plat-file.beta.covi.co.kr/player/js/coviplayer.js
 ```javascript
 var opts = {
     'containerClassName': '부모 요소의 클래스 이름, 클래스의 인덱스',
-    'layout': 'Native Item 레이아웃의 파일명',
     'style': 'UI 스타일의 파일명',
     'type': 'dev',
     'pcode': '매체사 코드',
@@ -90,7 +89,6 @@ var opts = {
 | 이름               | 타입   | 설명                                                         |
 | ------------------ | ------ | ------------------------------------------------------------ |
 | containerClassName | String | 임베디드 플레이어를 포함할 부모 요소의 클래스 이름을 지정합니다.<br>, 뒤에는 부모 요소의 클래스 인덱스 값을 지정합니다. 클래스 인덱스 값은 생략가능하며 생략할때는 부모 요소의 첫번째 요소로 지정됩니다.<br><br>'containerClassName': 'video-item,0'<br><br>\<ul><br>    \<li class="<font color="blue">video-item</font>">…\</li><br>    \<li class="video-item">…\</li><br>…<br>\</ul> |
-| layout             | String | Native Item 레이아웃의 파일명을 지정합니다.<br><strong>** 파일명은 담당자에게 문의하세요. **</strong> |
 | style              | String | UI 스타일의 파일명을 지정합니다.<br><strong>** 파일명은 담당자에게 문의하세요. **</strong> |
 | type               | String | 2가지 타입을 지원합니다.<br><font color="blue">dev</font> - 개발버전<br><font color="blue">prod</font> - 운영버전. 개발버전 테스트 완료 후 승인 절차를 걸쳐 승인 완료 후 사용해야 합니다. |
 | pcode              | String | 매체사 코드 값을 지정합니다.<br><strong>** 매체사 코드 값은 담당자에게 문의하세요. **</strong> |
