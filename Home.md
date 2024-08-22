@@ -82,7 +82,8 @@ var opts = {
     'type': 'dev',
     'pcode': '매체사 코드',
     'category' : '카테고리 코드',
-    'videoPlayType': 'autoplay'
+    'videoPlayType': 'autoplay',
+    'adIdentifier': adid,
 };
 ```
 
@@ -94,6 +95,7 @@ var opts = {
 | pcode              | String | 매체사 코드 값을 지정합니다.<br><strong>** 매체사 코드 값은 담당자에게 문의하세요. **</strong> |
 | category           | String | 매체사의 카테고리 코드 값을 지정합니다.                      |
 | videoPlayType      | String | video 플레이 타입을 지정합니다.<br><font color="blue">autoplay</font> - 자동플레이<br><font color="blue">manualplay</font> - 수동플레이 |
+| adIdentifier       | String | 광고식별자 값을 지정합니다.<br><font color="blue">adid</font> - aos 기기 광고식별자<br><font color="blue">idfa</font> - ios 기기 광고식별자 |
 
 
 
@@ -109,6 +111,10 @@ var eventHandler = function(event) {
         // 비디오 재생이 완료되었을 때 호출됩니다.
         case 'PLAYER_VIDEO_ENDED':
             break;
+
+        // 광고 서버에 광고가 없을 때 호출됩니다.
+        case 'PLAYER_NO_ADS':
+            break;
     }    
 };
 ```
@@ -117,7 +123,7 @@ var eventHandler = function(event) {
 | ------------------------ | ------------------------------------------- |
 | PLAYER_VIDEO_PAUSE | 비디오 재생이 일시중지되었을 때 호출됩니다. |
 | PLAYER_VIDEO_ENDED | 비디오 재생이 완료되었을 때 호출됩니다. |
-
+| PLAYER_NO_ADS | 광고 서버에 광고가 없을 때 호출됩니다. |
 
 
 #### 4. SDK 실행
@@ -142,18 +148,33 @@ coviplayer.run();
 
 ## API
 
-#### <font color="blue">run</font>
+#### <font color="blue">runCoviplayer</font>
 
 ```javascript
-function run() {
+function runCoviplayer() {
     return;
 }
 ```
 
 - 설명 : <strong>SDK를 실행하기 위한 최초 진입점</strong>
-- 인자 : 없음
+- 인자 : adIdentifier (광고식별자)
 - 반환값 : 없음
 
+
+----
+
+
+#### <font color="blue">disposeCoviplayers</font>
+
+```javascript
+function disposeCoviplayers() {
+    return;
+}
+```
+
+- 설명 : <strong>COVI Player 인스턴스 정리</strong>
+- 인자 : 없음
+- 반환값 : 없음
 
 
 ----
