@@ -91,11 +91,13 @@ var opts = {
 | ------------------ | ------ | ------------------------------------------------------------ |
 | containerClassName | String | 임베디드 플레이어를 포함할 부모 요소의 클래스 이름을 지정합니다.<br>, 뒤에는 부모 요소의 클래스 인덱스 값을 지정합니다. 클래스 인덱스 값은 생략가능하며 생략할때는 부모 요소의 첫번째 요소로 지정됩니다.<br><br>'containerClassName': 'video-item,0'<br><br>\<ul><br>    \<li class="<font color="blue">video-item</font>">…\</li><br>    \<li class="video-item">…\</li><br>…<br>\</ul> |
 | style              | String | UI 스타일의 파일명을 지정합니다.<br><strong>** 파일명은 담당자에게 문의하세요. **</strong> |
-| type               | String | 2가지 타입을 지원합니다.<br><font color="blue">dev</font> - 개발버전<br><font color="blue">prod</font> - 운영버전. 개발버전 테스트 완료 후 승인 절차를 걸쳐 승인 완료 후 사용해야 합니다. |
+| type               | String | 2가지 타입을 지원합니다.<br><font color="blue">dev</font> - 개발버전<br><font color="blue">prod</font> - 운영버전. 개발버전 테스트 완료 후 검토 절차를 걸쳐 승인 후 사용해야 합니다. |
 | pcode              | String | 매체사 코드 값을 지정합니다.<br><strong>** 매체사 코드 값은 담당자에게 문의하세요. **</strong> |
 | category           | String | 매체사의 카테고리 코드 값을 지정합니다.                      |
 | videoPlayType      | String | video 플레이 타입을 지정합니다.<br><font color="blue">autoplay</font> - 자동플레이<br><font color="blue">manualplay</font> - 수동플레이 |
 | adIdentifier       | String | 광고식별자 값을 지정합니다.<br><font color="blue">adid</font> - aos 기기 광고식별자<br><font color="blue">idfa</font> - ios 기기 광고식별자 |
+| gender       | String | 사용자 성별 값을 지정합니다.<br><font color="blue">M</font> - 남성<br><font color="blue">F</font> - 여성 |
+| age       | Number | 사용자 연령 값을 지정합니다.|
 
 
 
@@ -157,8 +159,29 @@ function runCoviplayer() {
 ```
 
 - 설명 : <strong>SDK를 실행하기 위한 최초 진입점</strong>
-- 인자 : adIdentifier (광고식별자)
+- 인자 : coviConfig (COVI Player 설정 객체)
 - 반환값 : 없음
+
+
+
+#### 사용 예시
+```javascript
+// coviConfig 설정 (adIdentifier, gender, age)
+const coviConfig = {
+    adIdentifier: 'abcd1234-1234-1234-1234-abcdef123456',
+    gender: 'M',
+    age: 35
+}
+
+// 1. coviConfig를 인자로 전달
+runCoviplayer(coviConfig);
+
+// 2. 전달할 정보 없음
+runCoviplayer();
+
+// 3. 문자열로 adid만 전달 (단순 호출 방식)
+runCoviplayer('abcd1234-1234-1234-1234-abcdef123456');
+```
 
 
 ----
